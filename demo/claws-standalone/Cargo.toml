@@ -1,0 +1,16 @@
+# Builds and tests the real crates/omnineko-core/src/claws.rs on its own, without the heavy
+# workspace dependencies (fastembed/ONNX, sqlx, rdev, enigo, keyring) that the other, still-stub
+# modules pull in.   cargo test   |   cargo run --example redact_demo
+[package]
+name = "claws-standalone"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+regex = "1"
+lazy_static = "1"
+thiserror = "1"
+serde_json = "1"
