@@ -11,6 +11,24 @@ All three share the same `omnineko-core`: recall, Privacy Claws, eyes, brain, ha
 
 > Status: **pre-alpha / planning**. No code yet. See `DESIGN.md`, `ROADMAP.md`, `COMPETITION.md`, `INVARIANTS.md`.
 
+## Demo: the part that exists today
+
+Most crates are still stubs, but **Privacy Claws**, the redaction layer every screen and clipboard read
+has to pass through, is implemented (`crates/omnineko-core/src/claws.rs`, 138 unit tests).
+`demo/claws-standalone` compiles that exact file on its own (the full workspace also pulls in
+ONNX, sqlx and OS input hooks) and runs it on text with planted fake secrets. Captured 2026-12-12:
+
+![Privacy Claws demo](docs/demo/privacy_claws.png)
+
+All 138 tests pass, and 8 of the 9 planted secrets are redacted. **Gap found by this demo:** the
+`export OPENAI_API_KEY=sk-test-…` line gets through. The `sk-` pattern does not allow the hyphens
+in modern `sk-proj-…` keys, and `\bapi[_-]?key` never matches inside `OPENAI_API_KEY` (the `_`
+before `API` blocks the word boundary).
+
+```bash
+cd demo/claws-standalone && cargo test && cargo run --example redact_demo
+```
+
 ## What it is, in one paragraph
 
 OmniNeko is a cross-platform ambient AI agent. The Tauri 2 shell is a transparent click-through window that hosts a sprite cat (port of `adryd325/oneko.js`) following your system cursor. The cat is wired to a local LLM (Ollama) and to Screenpipe for screen/audio context. It speaks only when it has something useful to say, summarises files dropped onto it, can recall anything you've seen via a local vector index, and can perform cross-app tasks through workflows. It runs on your machine; nothing leaves it unless you explicitly point a tool at the network.
