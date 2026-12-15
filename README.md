@@ -1,5 +1,10 @@
 # OmniNeko
 
+<!-- portfolio-context -->
+**Research track — Applied research.** Experimental local-first human–computer interaction and desktop automation. [Research index](https://github.com/adityamourya-hub).
+<!-- /portfolio-context -->
+
+
 An agentic desktop companion. A transparent, always-on-top cat that follows your cursor across every application, watches your screen with your permission, remembers what you've seen, and can drive other apps on your behalf via local AI and the Model Context Protocol.
 
 **Three doors, one product:**
